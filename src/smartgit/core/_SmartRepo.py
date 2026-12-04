@@ -46,15 +46,20 @@ class SmartRepo(Repo):
     SmartRepo -- Async + sync Git operations capable SmartGit primitive
     """
 
-    def __init__(self, inRepoConfig: Optional[RepoConfig], **kwargs):
+    def __init__(self, inRepoPath: SmartPath, inRepoConfig: Optional[RepoConfig] = None, **kwargs):
         """
         Initializes the SmartRepo with the RepoConfig
 
+        :param inRepoPath:      Path to the repository.
         :param inRepoConfig:    [Optional] Repository configuration to initialize the SmartRepo with.
         """
-        super().__init__(**kwargs)
+        if isNoneOrEmpty(inRepoPath):
+            raise NoneOrEmptyValueError('RepoPath')
 
-        self.__mRepoConfig: RepoConfig = inRepoConfig or RepoConfig()
+        inRepoPath = inRepoPath.resolve().absolute()
+
+        super().__init__(path=inRepoPath, **kwargs)
+        self.__mRepoConfig: RepoConfig = inRepoConfig or RepoConfig(properties=Properties(GIT_ROOT=inRepoPath))
 
     @property
     def config(self) -> RepoConfig:
@@ -62,11 +67,11 @@ class SmartRepo(Repo):
 
     @property
     def name(self) -> str:
-        return os.path.basename(self.path)
+        return self.path.name
 
     @property
     def path(self) -> Path:
-        return Path(self.working_dir)
+        return Path(self.working_dir).resolve().absolute()
 
     @property
     def properties(self) -> Properties:
@@ -548,14 +553,14 @@ class SmartRepo(Repo):
         repoPath.mkdir(parents=True, exist_ok=True)
 
         try:
-            repo = cls(path=repoPath, inRepoConfig=inRepoConfig)
+            repo = cls(inRepoPath=repoPath, inRepoConfig=inRepoConfig)
             LOGGER.info(f'Repo `{str(repoPath)}` already exists. Skipping clone...')
         except InvalidGitRepositoryError:
             cls.clone_from(
                 url=f'{inRepoConfig.properties.GIT_REMOTE_BASE_URL}/{inRepoName}.git',
                 to_path=repoPath,
             )
-            repo = cls(path=repoPath, inRepoConfig=inRepoConfig)
+            repo = cls(inRepoPath=repoPath, inRepoConfig=inRepoConfig)
             LOGGER.info(f'Repo `{str(repoPath)}` cloned successfully')
 
         if not isNoneOrEmpty(inBranch):

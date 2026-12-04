@@ -47,7 +47,7 @@ class SmartProject:
         for repoName, repoConfig in self.__mProjectConfig.repos.items():
             self.__mRepos.add(
                 SmartRepo(
-                    path=repoConfig.properties.GIT_ROOT / repoName,
+                    inRepoPath=repoConfig.properties.GIT_ROOT / repoName,
                     inRepoConfig=repoConfig
                 )
             )

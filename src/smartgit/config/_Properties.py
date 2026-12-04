@@ -48,7 +48,7 @@ class Properties(BaseModel):
     GIT_ROOT: Annotated[Path, DirectoryPath] = Field(
         description='Base directory under which SmartGit locates or creates repositories. '
                     'Repository names are resolved against this path.',
-        default_factory=lambda: Path.cwd().resolve(),
+        default_factory=lambda: Path.cwd().resolve().absolute(),
         examples=['C:/Users/example/workspace']
     )
 
