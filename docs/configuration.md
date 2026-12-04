@@ -52,15 +52,17 @@ Properties cascade **global → project → repository**, with the most specific
 
 ## Properties
 
-| Property              | Type      | Default            | Description                                                                 |
+| Property               | Type      | Default            | Description                                                                  |
 |------------------------|-----------|--------------------|------------------------------------------------------------------------------|
 | `GIT_ROOT`             | path      | current directory  | Base directory under which repositories are located or cloned.               |
-| `GIT_REMOTE_BASE_URL`  | string    | —                  | Base URL used to derive a clone URL: `<GIT_REMOTE_BASE_URL>/<repo-name>.git`. |
+| `GIT_REMOTE_BASE_URL`  | string    | —                  | Base URL used to derive a clone URL: `<GIT_REMOTE_BASE_URL>/<repo-name>.git`.|
 | `GIT_DEFAULT_REMOTE`   | string    | `origin`           | Remote used when a command does not specify one.                             |
 | `GIT_DEFAULT_BRANCH`   | string    | `main`             | Branch used when a command or config entry does not specify one.             |
 | `GIT_SUBMODULE_INIT`   | bool      | `false`            | Initialize submodules after clone / smart-init.                              |
-| `GIT_FETCH_JOBS`       | int       | `5`                | Parallel jobs used for `git fetch`.                                          |
-| `GIT_READONLY_MODE`    | bool      | `false`            | Blocks mutating operations (e.g. branch create/delete) on this scope.        |
+| `GIT_FETCH_JOBS`       | int       | `5`                | Parallel jobs for submodule updates, and for `git fetch --all` when no remote is named. |
+| `GIT_READONLY_MODE`    | bool      | `false`            | Blocks `repo create-branch` and `repo delete-branch` on this scope. Fetch, pull, prune and init are not affected. |
+
+`GIT_ROOT` is created if it does not exist. The clone URL is always `<GIT_REMOTE_BASE_URL>/<repo-name>.git`.
 
 A repo/project name that is *not* found in `repos` or any `projects.<name>.repos` list falls back to sensible
 defaults derived from the current working directory.

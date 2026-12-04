@@ -41,7 +41,7 @@ regularly running the *same* Git operation across a *set* of repositories — lo
 
 ## Requirements
 
-- Python >= 3.13
+- Python >= 3.12
 - Git installed and available on `PATH`
 
 ## Installation
