@@ -7,8 +7,21 @@ All examples are real or minimally adapted from that file.
 
 ## 1. File Header
 
-Every `.py` source file starts with a fixed-width 120-character banner.
-See [`copyright.md`](copyright.md) for the full specification and template.
+Every `.py` source file starts with a fixed-width 120-character banner of four lines:
+
+1. A rule of 120 `"` characters.
+2. `""" @file <dotted.module.path.py>`, padded with spaces so the line ends with `"""` at column 120.
+3. `""" <one-line description of the file>`, padded the same way.
+4. A closing rule of 120 `"` characters.
+
+```python
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+""" @file smartgit.core._SmartRepo.py                                                                                """
+""" Enhanced repository class with additional Git operations                                                         """
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+```
+
+The banner carries no copyright or licence text: the licence lives in `LICENSE` and `pyproject.toml`.
 
 ---
 

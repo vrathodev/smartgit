@@ -16,14 +16,26 @@ What you expected to happen.
 What actually happened instead.
 
 ## Reproduction Steps
-```python
-# Minimal code example that reproduces the issue
+The exact command(s) you ran:
+```bash
+smartgit ...
+```
+
+Your configuration, with private repository names and URLs redacted (never include tokens or passwords):
+```json
+{}
 ```
 
 ## Environment
-- **Python version**: 
-- **OS**: 
-- **Dependency version**: 
+- **SmartGit version / commit**:
+- **Python version**:
+- **Git version** (`git --version`):
+- **OS**:
+
+## Logs
+Output of `smartgit config show`, and the relevant lines from `logs/smartgit.log` after re-running with `-vvv`:
+```text
+```
 
 ## Additional Context
-Add any other context about the problem here (error messages, logs, etc.).
+Add any other context about the problem here.

@@ -332,10 +332,10 @@
                 "examples": [
                     {
                         "repos": {
-                            "sc-utils": null,
-                            "sc-runtime": {
+                            "shared-lib": null,
+                            "service": {
                                 "properties": {
-                                    "GIT_DEFAULT_BRANCH": "release/10.3"
+                                    "GIT_DEFAULT_BRANCH": "release/1.2"
                                 }
                             }
                         },

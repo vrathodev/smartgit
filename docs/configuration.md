@@ -1,12 +1,21 @@
 # Configuration
 
 SmartGit reads a JSON configuration file (`smartgit.config.json` by default) describing global properties, standalone
-repositories, and projects. On startup it resolves a config file in this order:
+repositories, and projects. To create one, copy
+[`smartgit.config.example.json`](generated/schema/smartgit.config.example.json) and edit it. The
+[JSON Schema](generated/schema/smartgit.config.schema.json) next to it can be used for editor validation and
+completion. At least one of `repos` or `projects` must be defined.
+
+## Locating the config file
+
+On startup SmartGit resolves a config file in this order:
 
 1. `--config <path>` passed explicitly to the CLI
 2. `SMARTGIT_CONFIG_PATH` environment variable
 3. `smartgit.config.json` in the current working directory
-4. `smartgit.config.json` next to the installed package
+4. `smartgit.config.json` in the SmartGit directory itself (the repository root, when running from a clone)
+
+`smartgit config show` prints which file was loaded.
 
 An optional dotenv file (`smartgit.config.env` by default, resolved the same way via `SMARTGIT_DOTENV_PATH`) can
 override any property using the `GIT_` prefix (e.g. `GIT_DEFAULT_REMOTE=upstream`).
@@ -62,7 +71,12 @@ Properties cascade **global → project → repository**, with the most specific
 | `GIT_FETCH_JOBS`       | int       | `5`                | Parallel jobs for submodule updates, and for `git fetch --all` when no remote is named. |
 | `GIT_READONLY_MODE`    | bool      | `false`            | Blocks `repo create-branch` and `repo delete-branch` on this scope. Fetch, pull, prune and init are not affected. |
 
-`GIT_ROOT` is created if it does not exist. The clone URL is always `<GIT_REMOTE_BASE_URL>/<repo-name>.git`.
+`GIT_ROOT` is created if it does not exist. The clone URL is always `<GIT_REMOTE_BASE_URL>/<repo-name>.git`, so
+the base URL can be an HTTPS or SSH prefix (for example `git@github.com:my-org`).
+
+Write paths in JSON with forward slashes (`"C:/Users/me/workspace"`) or escaped backslashes
+(`"C:\\Users\\me\\workspace"`). SmartGit calls your installed `git`, so clone authentication (credential helper,
+SSH agent, tokens) is whatever your `git` is already set up with.
 
 A repo/project name that is *not* found in `repos` or any `projects.<name>.repos` list falls back to sensible
 defaults derived from the current working directory.
