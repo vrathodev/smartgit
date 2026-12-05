@@ -26,10 +26,10 @@ class ProjectConfig(BaseModel):
             'examples': [
                 {
                     'repos'     : {
-                        'sc-utils'  : None,
-                        'sc-runtime': {
+                        'shared-lib': None,
+                        'service'   : {
                             'properties': {
-                                'GIT_DEFAULT_BRANCH': 'release/10.3'
+                                'GIT_DEFAULT_BRANCH': 'release/1.2'
                             }
                         }
                     },

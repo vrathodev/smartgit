@@ -29,7 +29,10 @@ def async_command(afunc):
     return wrapper
 
 
-@CLI_APP_PROJECT.command('fetch')
+@CLI_APP_PROJECT.command(
+    'fetch',
+    help='Fetch from the remote in every repository of the project.'
+)
 @async_command
 async def fetch(
     ctx: Context,
@@ -62,7 +65,10 @@ async def fetch(
     )
 
 
-@CLI_APP_PROJECT.command('prune')
+@CLI_APP_PROJECT.command(
+    'prune',
+    help='Prune remote-tracking branches and/or tags in every repository of the project.'
+)
 @async_command
 async def prune(
     ctx: Context,
@@ -100,7 +106,10 @@ async def prune(
     await smartProject.aprune(inPruneBranches=prune_branches, inPruneTags=prune_tags)
 
 
-@CLI_APP_PROJECT.command('pull')
+@CLI_APP_PROJECT.command(
+    'pull',
+    help="Pull a given branch (or each repository's active branch) in every repository of the project."
+)
 @async_command
 async def pull(
     ctx: Context,

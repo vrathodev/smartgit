@@ -37,7 +37,10 @@ def resolve_repo(inRepoName: str, inConfig: SmartGitConfig) -> SmartRepo:
     return SmartRepo.smart_init(repoName, repoConfig)
 
 
-@CLI_APP_REPO.command('create-branch')
+@CLI_APP_REPO.command(
+    'create-branch',
+    help='Create a branch from a base reference (branch, commit or tag), optionally pushing it to the remote.'
+)
 def create_branch(
     ctx: Context,
     branch: Annotated[
@@ -82,7 +85,10 @@ def create_branch(
     )
 
 
-@CLI_APP_REPO.command('delete-branch')
+@CLI_APP_REPO.command(
+    'delete-branch',
+    help='Delete a branch locally, and optionally from the remote.'
+)
 def delete_branch(
     ctx: Context,
     branch: Annotated[
@@ -130,7 +136,10 @@ def delete_branch(
     )
 
 
-@CLI_APP_REPO.command('pull')
+@CLI_APP_REPO.command(
+    'pull',
+    help='Pull a given branch (or the active branch) from the remote.'
+)
 def pull(
     ctx: Context,
     repo_name: Annotated[

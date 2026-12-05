@@ -17,7 +17,10 @@ from smartgit.utils import getSmartLogger, isNoneOrEmpty
 LOGGER = getSmartLogger(SG_VAL_CLI_LOGGER_NAME)
 
 
-@CLI_APP_CONFIG.command('show')
+@CLI_APP_CONFIG.command(
+    'show',
+    help='Show the loaded configuration file paths and, optionally, the resolved configuration.'
+)
 def show_config(
     ctx: Context,
     show_path: Annotated[
