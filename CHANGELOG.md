@@ -20,4 +20,4 @@ All notable changes to SmartGit are recorded here. The format follows
   optionally initializes submodules.
 - Generated JSON Schema and an example configuration under `docs/generated/schema/`.
 - Configurable logging (`SMARTGIT_LOGGING_CONFIG_PATH`, `-v`/`-vv`/`-vvv`, `-q`).
-- Documentation: README with quickstart, configuration, CLI reference, logging, troubleshooting.
+- Documentation: README, quickstart guide, configuration, CLI reference, logging, troubleshooting.

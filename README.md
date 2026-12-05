@@ -46,23 +46,43 @@ regularly running the *same* Git operation across a *set* of repositories — lo
 
 ## Installation
 
-```bash
-pip install smartgit
-```
-
-Or, for local development from a clone of this repository:
+SmartGit is not published to PyPI yet. Clone the repository and install it from source:
 
 ```bash
-uv sync        # or: pip install -e .
+git clone https://github.com/vrathodev/smartgit.git
+cd smartgit
+uv sync                    # creates .venv and installs the `smartgit` command into it
+uv run smartgit --help
 ```
 
-This installs the `smartgit` console script (see `[project.scripts]` in `pyproject.toml`).
+Without [uv](https://docs.astral.sh/uv/): create and activate a virtual environment, then `pip install -e .`
+(activate with `.venv\Scripts\activate` on Windows, `source .venv/bin/activate` on macOS/Linux). The `smartgit`
+command is then available whenever that environment is active.
+
+## Quickstart
+
+Describe your repositories in one JSON file, then clone and update a whole project with a single command:
+
+```bash
+smartgit project init backend      # clone every repository of the `backend` project
+smartgit project fetch backend     # fetch them all concurrently
+```
+
+The [Quickstart guide](docs/quickstart.md) walks through writing the config file and the first commands.
+
+## Roadmap
+
+SmartGit is a command-line tool today. Its core is being shaped so that an MCP server, AI agents and skills can later
+be built on top of it; none of that is available yet.
 
 ## Documentation
 
+- [Quickstart](docs/quickstart.md) — write your first config and run your first commands.
 - [Configuration](docs/configuration.md) — config file resolution, layered properties, dotenv overrides.
 - [CLI command reference](docs/cli-reference.md) — every `smartgit repo`/`project`/`config` command and option.
 - [Logging](docs/logging.md) — log configuration, verbosity flags, environment variables.
+- [Troubleshooting](docs/troubleshooting.md) — common first-run problems and how to fix them.
+- [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md)
 
 ## License
 
