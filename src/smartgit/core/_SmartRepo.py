@@ -56,10 +56,10 @@ class SmartRepo(Repo):
         if isNoneOrEmpty(inRepoPath):
             raise NoneOrEmptyValueError('RepoPath')
 
-        inRepoPath = inRepoPath.resolve().absolute()
+        repoPath = Path(inRepoPath).resolve().absolute()
 
-        super().__init__(path=inRepoPath, **kwargs)
-        self.__mRepoConfig: RepoConfig = inRepoConfig or RepoConfig(properties=Properties(GIT_ROOT=inRepoPath))
+        super().__init__(path=repoPath, **kwargs)
+        self.__mRepoConfig: RepoConfig = inRepoConfig or RepoConfig(properties=Properties(GIT_ROOT=repoPath))
 
     @property
     def config(self) -> RepoConfig:
