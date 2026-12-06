@@ -1,15 +1,38 @@
 # SmartGit
 
-Once you own more than a handful of related Git repositories, the same handful of Git commands stop being a
-one-liner. Onboarding a new machine means cloning a dozen repos by hand. A routine fetch-and-prune becomes a
-`for` loop (or a spreadsheet of repo names) that someone has to remember to run, repo by repo, one at a time.
-SmartGit turns that repeated, sequential, easy-to-get-wrong process into one declarative config file and one
-command — run concurrently across every repository it touches.
+**A declarative, asynchronous orchestrator for Git operations across multiple repositories and projects.**
 
-You describe your repositories and *projects* (named groups of related repositories) once, in a single JSON
-configuration file, with properties that cascade from global → project → repository scope. SmartGit then drives
-Git for you: cloning what's missing, fetching, pruning, pulling, and managing branches — either against a single
-repo, or fanned out asynchronously across an entire project at once.
+Managing a dozen related repositories shouldn't mean `cd`-ing through folders, writing brittle `for` loops, or
+maintaining a clone script for every new machine and CI pipeline.
+
+You describe your repositories and projects (named groups of related repositories) once, in a JSON file. SmartGit
+runs Git operations across them as an orchestrator rather than a script runner:
+
+- **Repo-level configuration.** Settings (clone URL base, default remote, submodule init, read-only mode) cascade
+  from global to project to repository. `smartgit config show --config` prints what each repo resolved to.
+- **Guardrails.** Branch creation validates the base reference and skips existing branches, deletion is safe unless
+  you pass `--force`, and `GIT_READONLY_MODE` blocks branch changes on any scope you mark read-only.
+- **Fills in the gaps.** Missing input comes from your config and defaults (remote, repository, root directory), and
+  missing repositories are cloned first, so every command is safe to repeat.
+- **Concurrent.** Project commands run on all repositories at once; total time tracks the slowest one.
+
+## How it compares
+
+Command runners ([mani](https://github.com/alajmo/mani), [gita](https://pypi.org/project/gita/),
+[myrepos](https://manpages.debian.org/man/1/mr)) run whatever you tell them to in every repo. Manifest tools
+([vcstool](https://github.com/dirk-thomas/vcstool),
+[west](https://docs.zephyrproject.org/latest/develop/west/why.html), Google's `repo`) sync a workspace to the
+revisions a manifest names. SmartGit sits between them: declarative like the latter, operational like the former,
+with the operations built in. Details, and when another tool fits better, are in
+[how SmartGit compares](docs/comparison.md).
+
+## What SmartGit is not
+
+- **Not "GitOps" in the Argo CD / Flux sense:** it deploys nothing and reconciles no system; it runs when you run it.
+- **Not a general command runner:** you can't yet run an arbitrary command in each repo.
+- **Not a revision pinner:** there is no lock file; it works with branches.
+- **Not a bulk-change tool:** it doesn't edit code or open pull requests.
+- **Pre-1.0:** the interface may still change.
 
 ## Who it's for
 
@@ -26,18 +49,6 @@ repo, or fanned out asynchronously across an entire project at once.
 
 If your workflow is "one repo, occasionally," a plain `git` CLI is all you need. SmartGit earns its keep once you're
 regularly running the *same* Git operation across a *set* of repositories — locally or in an automated environment.
-
-## How it works
-
-- **Layered configuration** — global, project, and repository-scoped properties (remote base URL, default
-  branch/remote, submodule init, read-only mode, etc.) resolve into one effective config per repo.
-- **Smart init** — locates a repository under its configured root if it already exists, otherwise clones it from
-  the configured remote base URL, then optionally checks out a branch and initializes submodules.
-- **Async multi-repo execution** — project-level operations run concurrently across every repository in the
-  project (`asyncio.gather`), with each repo's Git call itself running as a non-blocking subprocess rather than a
-  blocking call handed off to a thread. Fetching 20 repositories takes roughly as long as fetching the slowest one,
-  not the sum of all of them. The same operations are also available synchronously for simple or single-repo use.
-- **Typer-based CLI** — `smartgit repo …`, `smartgit project …`, and `smartgit config …`, each with `--help`.
 
 ## Requirements
 
@@ -78,6 +89,7 @@ be built on top of it; none of that is available yet.
 ## Documentation
 
 - [Quickstart](docs/quickstart.md) — write your first config and run your first commands.
+- [How SmartGit compares](docs/comparison.md) — where it fits next to mani, gita, myrepos, vcstool, west and others.
 - [Configuration](docs/configuration.md) — config file resolution, layered properties, dotenv overrides.
 - [CLI command reference](docs/cli-reference.md) — every `smartgit repo`/`project`/`config` command and option.
 - [Logging](docs/logging.md) — log configuration, verbosity flags, environment variables.

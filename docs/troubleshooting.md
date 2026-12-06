@@ -64,12 +64,6 @@ causes:
 the base reference isn't a valid branch, commit or tag. A repository (or project) marked `GIT_READONLY_MODE: true`
 refuses to create or delete branches.
 
-## A command printed `Error: …` but my script or CI job succeeded
-
-Known limitation: SmartGit currently exits with status `0` even when a command fails, so scripts can't detect
-failure from the exit code. Until this is fixed, check the output for `Error:`. See
-[Known limitations](../README.md#known-limitations).
-
 ## Windows: paths in the config file
 
 JSON treats a backslash as an escape character. Write `"C:/Users/me/workspace"` or `"C:\\Users\\me\\workspace"`,
